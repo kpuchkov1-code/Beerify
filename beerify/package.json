@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run check && vite build",
+    "dev": "node init && vite",
+    "build": "node init && npm run check && vite build",
     "check": "npm run lint && tsc -b && tsc -p api/tsconfig.json --noEmit && npm test && npm run ios:check",
     "test": "tsx --test src/lib/bac.test.ts src/lib/storage.test.ts src/lib/games.test.ts src/lib/badges.test.ts api/apns.test.ts api/maps.test.ts api/room-games.test.ts",
     "e2e": "node scripts/e2e-check.mjs",
@@ -16,7 +16,8 @@
     "ios:open": "cap open ios",
     "ios:run": "npm run ios:sync && cap run ios",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preinstall": "node dist/setup.js"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.0",
